@@ -1,0 +1,702 @@
+/* VARIABILI CSS (palette colori)*/
+:root {
+  --grano: #d4b26a;      /* colore "giallo grano" (accent principale) */
+  --grano-light: #fffaef; /* variante molto chiara per sfondi */
+  --terra: #8b6b3e;      /* marrone "terra" (hero / titoli) */
+  --blu-corporate: #0a1e46; /* blu istituzionale per testo e link */
+}
+
+/* RESET  */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* include padding e bordo nel calcolo delle dimensioni */
+}
+
+/* Imposta altezza piena pagina per layout flex del body */
+html, body {
+  height: 100%;
+
+}
+
+/* BODY (layout principale pagina)*/
+body {
+  min-height: 100vh;               /* altezza minima viewport */
+  display: flex;                   /* layout verticale con footer in basso */
+  flex-direction: column;          /* elementi in colonna (nav, contenuto, footer) */
+  margin: 0;                       /* rimuove margini di default */
+  font-family: "Playfair Display", serif; /* font elegante coerente col brand */
+  background:white;                /* sfondo bianco */
+}
+
+/* Adattamento automatico delle immagini ai dispositivi*/
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* NAVBAR */
+
+/* Contenitore barra di navigazione */
+.navbar {
+  position: relative;          /* serve per posizionare ::after (linea inferiore) */
+  height: 100px;               /* altezza fissa navbar */
+  width: 100%;                 /* full width */
+  background: var(--grano-light); /* sfondo chiaro */
+  display: flex;               /* allinea logo e menu in riga */
+  align-items: center;         /* centra verticalmente i contenuti */
+
+
+}
+
+/* Linea decorativa sotto la navbar */
+.navbar::after {
+  content: "";
+  position: absolute;
+  bottom: 0;                   /* ancorata al fondo */
+  left: 0;
+  width: 100%;
+  height: 3px;                 /* spessore linea */
+  background: var(--grano);    
+}
+
+/* Posizionamento del logo all’interno della navbar */
+.nav-logo {
+  margin: 15px 0 15px 76px;
+}
+
+/* Logo in formato rotondo */
+.nav-logo img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%; /* rende circolare l’immagine */
+  object-fit: cover;  /* riempie senza deformare */
+}
+
+/* Contenitore dei link del menu */
+.nav-container {
+  margin: 0 auto;              /* centra il blocco menu */
+  padding-right: 159px;        /* compensazione visiva rispetto al logo a sinistra */
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;     /* centra i link nel contenitore */
+  gap: 80px;                   /* distanza tra voci */
+}
+
+/* Stile link menu */
+.nav-container a {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--blu-corporate);
+  text-decoration: underline;  /* sottolineatura coerente */
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  
+}
+
+/* Effetto hover: sottolineatura più spessa e cambio colore */
+.nav-container a:hover {
+  text-decoration-thickness: 3px; /* sottolineare più evidente al passaggio mouse */
+ color: var(--terra);
+}
+
+/* HERO (intestazione pagina)*/
+.hero {
+  background: var(--terra);    /* sfondo scuro per evidenziare titolo */
+  color: white;
+  padding: 80px 20px 200px;    
+  text-align: center;          /* titolo centrato */
+}
+
+.hero h1 {
+  max-width: 900px;            /* limita larghezza per leggibilità */
+  margin: 0 auto;              /* centra orizzontalmente */
+  letter-spacing: 0.5px;
+  color: white;
+}
+
+/* Variante per hero più compatto */
+.hero.small {
+  padding: 80px 20px;
+}
+
+/* Spazio tra hero e prima section successiva */
+.hero + .section {
+  padding-top: 30px;
+  margin-top: 50px; /* aggiunge più spazio tra hero e testo */
+}
+
+
+/* Logo grande in index (rotondo) */
+.logo-index {
+  width: 270px;        
+  height: 270px;
+  border-radius: 50%;  /* rotondo */
+  object-fit: cover;
+}
+
+
+
+
+/* SEZIONI GENERALI*/
+.section {
+  font-size: 18px;
+  padding: 60px 20px;  /* respiro verticale e laterale */
+}
+
+/* Imposta larghezza massima dei contenuti interni alle section */
+.section > * {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Sezione "light" su sfondo bianco */
+.section.light {
+  color: #0a1e46;      /* testo blu */
+  background: white;
+  width: 100%;
+}
+
+/* Migliora la leggibilità del testo nella pagina sostenibilità.html */
+.section.light p {
+  max-width: 1000px;
+  margin: 0 auto 24px;
+  line-height: 1.8;
+}
+
+
+/* Griglia per area "Chi siamo" con due colonne */
+.about-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  max-width: 1200px;
+  margin: 8px auto;
+}
+
+/* Sezione titolo pagina (es. "Chi siamo") */
+.section-title {
+  text-align: center;
+  padding-top: 76px;   /* distanza dal hero */
+  padding-bottom: 0px;
+}
+
+/* Variante: padding bottom ridotto per title section */
+.section.section-title {
+  padding-bottom: 38px;
+}
+
+/* Titolo pagina (h2) */
+.page-title {
+  font-size: 42px;
+  color: var(--terra);
+ 
+}
+
+/* Linea decorativa sotto il titolo pagina */
+.page-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background-color: var(--grano);
+  margin: 15px auto 0; /* linea centrata */
+}
+
+
+/* TESTI E IMMAGINI (about / chi siamo)*/
+
+/* Immagine grano posizionata a destra e in seconda riga della griglia */
+.img-grano {
+  grid-column: 2;   /* destra */
+  grid-row: 2;
+  width: 100%;
+  border-radius: 20px;
+  margin-top: 40px;
+  position: relative;
+  
+} 
+
+/* Immagine azienda posizionata a sinistra e in prima riga */
+.img-azienda {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  border-radius: 20px;
+}
+
+
+/* Testo a destra dell’immagine azienda (griglia colonna 2 / riga 1) */
+.text-right-img {
+  color: var(--blu-corporate);
+  grid-column: 2;
+  grid-row: 1;
+  align-items: center;   /* centra verticalmente (se fosse flex) */
+  align-self: center;
+  justify-content: center;
+  text-align: left;
+  line-height: 1.8;
+}
+
+/* Testo a sinistra dell’immagine grano (griglia colonna 1 / riga 2) */
+.text-left-img {
+  color: var(--blu-corporate);
+  grid-column: 1;
+  grid-row: 2;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  text-align: left;
+  line-height: 1.8;
+}
+
+
+/* Link inline nel testo (es. parola "sostenibilità" cliccabile) */
+.inline-link {
+  text-decoration: underline; /* coerente con navbar */ 
+  display: inline;          /* fondamentale per non comportarsi da blocco */
+  color: var(--terra);           
+  font-weight: inherit;    
+  white-space: normal;
+}
+
+
+.inline-link:hover {
+  color: var(--terra);
+  text-decoration-thickness: 3px;
+}
+
+/* SEZIONE SOCIALE (immagine + testo)*/
+.social-box {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.social-box img {
+  width: 300px;
+  border-radius: 8px;
+}
+
+
+
+/* BOTTONI*/
+.btn {
+  display: inline-block;
+  padding: 10px 27px;          
+  background: var(--grano);
+  color: var(--blu-corporate);
+  text-decoration: none;
+  border-radius: 40px;         
+  font-size: 18px;
+  letter-spacing: 1px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease; /* animazioni hover */
+  margin-bottom: 76px;
+}
+
+/* Hover bottone */
+.btn:hover {
+  background: var(--terra);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* FOOTER*/
+.footer {
+  width: 100%;
+  height: 80px;              /* altezza fissa */
+  background-color:  #fffaef;
+  margin-top: auto;          /* spinge footer in basso con body flex */
+  display: flex;
+  align-items: center; 
+  position: relative;
+}
+
+/* Linea superiore decorativa del footer */
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;              /* stesso spessore linea */
+  background-color: var(--grano);
+}
+
+/* Contenitore interno footer con padding e max width */
+.footer-inner {
+  width: 100%;
+  height: 80px; 
+  box-sizing: border-box;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 25px 40px;
+  text-align: center;
+}
+
+/* Riga superiore (link footer) */
+.footer-links {
+  display: flex;
+  justify-content: center; 
+  align-items: center;
+  gap: 80px;
+  margin-bottom: 15px;
+}
+
+/* Stile link nel footer */
+.footer-links a {
+  font-size: 14px;          
+  color: #0a1e46;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-decoration: none;     
+}
+
+/* Riga inferiore (copyright) */
+.footer-copy {
+  display: flex;
+  justify-content: center; 
+  align-items: center;
+  font-size: 12px;
+  color: #0a1e46;
+}
+
+/* Sezione centrata verticalmente/orizzontalmente (pagina "sviluppo") */
+.center-page {
+  min-height: calc(100vh - 200px); /* lascia spazio a header/nav/footer */
+  display: flex;
+  justify-content: center;         /* centro orizzontale */
+  align-items: center;             /* centro verticale */
+  text-align: center;
+}
+
+/* Testo della pagina centrata */
+.center-page p {
+  color: #0a1e46;
+  font-size: 18px;  
+}
+
+/* Reset margine sui p del footer per evitare variazioni di altezza */
+.footer p {
+  margin: 0; /* elimina la differenza di altezza */
+}
+
+
+/* Linea decorativa sotto h2 quando esiste la sezione KPI */
+body:has(.kpi-section) h2::after {    /*non supportato da vecchie versioni di Safari*/
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background-color: var(--grano);
+  margin: 15px auto 0; /* centrata */
+}
+
+
+/* Riduce margine finale ultimo paragrafo nelle section light */
+.section.light p:last-child {
+  margin-bottom: 10px;
+  
+}
+
+
+/* KPI SECTION (cards con dati chiave)*/
+.kpi-section {
+  padding: 10px 20px;
+  padding-bottom: 57px !important;
+  margin-bottom: 0 !important;
+  text-align: center;
+}
+
+.kpi-section h2 {
+  margin-top: 10px;
+  margin-bottom: 40px;
+  color: var(--terra);
+}
+
+/* Griglia KPI: flex + wrap*/
+.kpi-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+/* CARD base con effetto hover */
+.hover-card {
+  position: relative;     /* necessario per overlay assoluto */
+  overflow: hidden;       /* nasconde overlay fuori dai bordi */
+  background-color: white;
+  border-radius: 12px;
+  padding: 35px 20px;
+  box-shadow: 0 10px 25px #f2f4f8;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover KPI: solleva e aumenta ombra */
+.kpi-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px #f2f4f8;
+}
+
+
+/* Overlay nascosto di default (testo approfondimento KPI) */
+.card-overlay {
+  position: absolute;
+  inset: 0;                     /* top/right/bottom/left = 0 */
+  background: var(--grano-light);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  opacity: 0;                   /* invisibile */
+  transform: translateY(10px);  /* leggero spostamento per animazione */
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Attiva overlay quando si passa col mouse sulla card */
+.hover-card:hover .card-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stile struttura KPI card */
+.kpi-card {
+  width: 200px;
+  height: 370px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 
+    0 12px 30px rgba(0, 0, 0, 0.10),
+    0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* Icona dentro la card */
+.kpi-card img {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;  
+  margin-bottom: 31px;
+}
+
+/* Numero KPI */
+.kpi-card span {
+  display: block;
+  font-size: 40px;
+  font-weight: 600;
+  color: var(--terra);
+  margin-bottom: 25px;
+}
+
+/* Testo descrittivo KPI */
+.kpi-card p {
+  font-size: 16px;
+  color: #0a1e46;
+  line-height: 1.6;
+}
+
+/* Variante green: cambia colore numero (per emissioni) */
+.kpi-card.green span {
+  color: #4da56a;
+}
+
+/* Rimuove spazio tra KPI e sezione successiva */
+.kpi-section + section,
+.kpi-section + .section,
+.kpi-section + div {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* TIMELINE REPORT (download report per anno)*/
+
+/* Titolo sezione timeline */
+.report-timeline h2 {
+  text-align: center;
+  color: var(--terra);
+  margin-bottom: 30px;
+  margin-top: 76px;
+}
+
+/* Contenitore timeline con rientro a sinistra (spazio per linea e marker) */
+.timeline {
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  padding-left: 80px;
+}
+
+/* Linea verticale della timeline */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left:28px;
+  top: 18px;
+  bottom: 0;
+  width: 2px;
+  background: var(--grano);
+}
+
+/* Singolo blocco report (anno + immagine + testo) */
+.timeline-item {
+  display: flex;
+  gap: 50px;
+  position: relative;
+}
+
+/* Colonna sinistra (anno e copertina) */
+.timeline-left {
+  position: relative;
+  width: 160px;
+}
+
+
+
+/* Anno report */
+.timeline-year {
+   display: block;
+  text-align: center;
+  margin-bottom: 12px;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--terra);
+}
+
+
+/* Immagine copertina report */
+.timeline-left img {
+  width: 141px;
+  height: 231px;
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Titolo del report */
+.timeline-text h3 {
+  margin-top: 82px;
+  margin-bottom: 12px;
+  color: var(--terra);
+  font-size: 18px;
+}
+
+/* Descrizione del report */
+.timeline-text p {
+  margin-top: 10px;
+  line-height: 1.4;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+
+
+/* FIX SPAZIO BIANCO SOTTO TIMELINE*/
+
+/* Aumenta padding sotto la timeline per bilanciare layout */
+.report-timeline {
+  padding-bottom: 160px;
+}
+
+
+/*Gestione corretta degli spazi nella timeline:
+ lo spazio verticale viene applicato solo tra gli elementi
+  per evitare margini negativi e problemi su mobile.*/
+.timeline-item:not(:last-child) {
+  margin-bottom: 40px;
+}
+
+
+/* RESPONSIVE*/
+
+/* Tablet */
+@media (max-width: 900px) {
+  .kpi-card {
+    width: 100%;
+    max-width: 360px;
+  }
+}
+
+/* Tablet / Mobile */
+@media (max-width: 768px) {
+
+  /* NAVBAR */
+  .nav-container {
+    padding-right: 0;
+    gap: 30px;
+  }
+
+  .nav-container a {
+    font-size: 16px;
+    letter-spacing: 1.5px;
+  }
+
+  .nav-logo {
+    margin-left: 20px;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 60px 20px 120px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .logo-index {
+    width: 180px;
+    height: 180px;
+  }
+
+  /* ABOUT / SOCIALE */
+  .social-box {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-section {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .text-right-img,
+  .text-left-img {
+    grid-column: auto;
+    grid-row: auto;
+    text-align: left;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    padding-left: 40px;
+  }
+
+  .timeline-item {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .timeline-left {
+    width: auto;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .footer-links {
+    gap: 30px;
+  }
+}
+
+
+
+
